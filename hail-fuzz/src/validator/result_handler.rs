@@ -9,6 +9,7 @@ pub fn handle_validator_results(
     manager: Arc<ValidatorManager>,
     validated_crashes: Arc<std::sync::Mutex<std::collections::HashSet<(u64, u64)>>>,
     _learned_edges: Option<Arc<std::sync::Mutex<HashMap<u64, Vec<u64>>>>>, 
+){
     while let Ok((task, result)) = rx.recv() {
         match result {
             ValidationResult::TrueCrash => {
